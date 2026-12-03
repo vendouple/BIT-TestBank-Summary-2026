@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/vanilla JS that opens straight from disk (file://) with no build step or server. Question data ships as `data/*.js` files that set `window.QBANK`, and the study notes ship as `assets/notes.js`.
+Static HTML/CSS/vanilla JS that opens straight from disk (file://) with no build step or server. Question data ships as `data/*.js` files that set `window.QBANK`, and the study notes ship as one file per module in `assets/notes/<module>.js` (`assets/notes.js` holds only the home-page icons and taglines).
 
 ## Users
 
@@ -38,7 +38,7 @@ This is not a generic quiz app: it is the whole class's collective test bank, wi
 ## Evidence on Hand
 
 - `data/*.js`: the real questions with answers, explanations and source teams.
-- `assets/notes.js`: the beginner notes per module (sections, common traps, glossary).
+- `assets/notes/<module>.js`: the beginner notes per module (sections with worked examples and self-checks, common traps, glossary). Each module's sections must stay in the same order as its themes in `data/meta.js`.
 - There are no logos, brand assets or testimonials, and none should be invented.
 
 ## Product Principles

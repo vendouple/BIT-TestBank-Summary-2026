@@ -348,6 +348,20 @@ kbd { font: 600 12px/1 var(--cond); letter-spacing: .04em; border: 1px solid var
 .note td { border-bottom: 1px solid var(--rule-soft); padding: 9px 12px; vertical-align: top; }
 .note .tip { position: relative; background: var(--sheet); border: 1px solid var(--rule); padding: 14px 18px 14px 56px; font-size: 16.5px; line-height: 1.6; }
 .note .tip::before { content: 'TIP'; position: absolute; left: 16px; top: 18px; font: 700 12px/1 var(--cond); letter-spacing: .12em; color: var(--ink); }
+.note h4 { font: 700 19px/1.25 var(--cond); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin: 34px 0 12px; }
+.note .ex { background: var(--sheet); border: 1px solid var(--rule); border-left: 4px solid var(--ink-mark); padding: 16px 20px 4px; margin: 0 0 22px; font-size: 16.5px; line-height: 1.6; }
+.note .ex::before { content: 'Worked example'; display: block; font: 700 12px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.note .ex[data-t]::before { content: 'Worked example · ' attr(data-t); }
+.note .ex ol, .note .ex ul { margin-bottom: 14px; }
+.note .tip { margin: 0 0 22px; }
+.note .check { border: 1px solid var(--rule); background: var(--sheet); margin: 0 0 12px; font-size: 16.5px; line-height: 1.55; }
+.note .check summary { cursor: pointer; padding: 12px 16px 12px 44px; position: relative; list-style: none; }
+.note .check summary::-webkit-details-marker { display: none; }
+.note .check summary::before { content: '?'; position: absolute; left: 14px; top: 11px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink-tint); color: var(--ink); font: 700 13px/20px var(--ui); text-align: center; }
+.note .check[open] summary::before { content: '✓'; background: var(--right-tint); color: var(--right); }
+.note .check > div { padding: 0 16px 12px 44px; color: var(--lead-2); }
+.note .check > div p:last-child { margin-bottom: 0; }
+.note .checks-h { font: 700 13px/1 var(--cond); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin: 28px 0 10px; }
 .traps { list-style: none; padding: 0 !important; counter-reset: t; }
 .traps li { counter-increment: t; display: grid; grid-template-columns: 40px 1fr; gap: 8px; padding: 12px 0; border-top: 1px solid var(--rule-soft); margin: 0 !important; }
 .traps li::before { content: counter(t, decimal-leading-zero); font: 700 18px/1.5 var(--cond); color: var(--wrong); }
