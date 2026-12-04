@@ -438,7 +438,26 @@
     if (location.hash === '#search') box.focus();
   }
 
+  // First visit only: a small, dismissible "star the repo" card.
+  function starPrompt() {
+    if (store.get('tbp-star-seen', false)) return;
+    const box = document.createElement('aside');
+    box.className = 'starcard'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'starTitle');
+    box.innerHTML = `<p class="lab">New here?</p>
+      <h2 id="starTitle">Found this helpful?</h2>
+      <p>If this test bank helps you study, please star the repository on GitHub. It helps other students find it.</p>
+      <div class="starbtns"><a class="btn primary small" id="starGo" href="https://github.com/vendouple/BIT-TestBank-Summary-2026" target="_blank" rel="noopener">★ Star on GitHub</a><button class="btn quiet small" id="starNo">Maybe later</button></div>
+      <p class="starmore">Made by <a href="https://github.com/vendouple" target="_blank" rel="noopener">vendouple</a> · <a href="https://github.com/vendouple?tab=repositories" target="_blank" rel="noopener">see my other repos</a></p>`;
+    const close = () => { store.set('tbp-star-seen', true); box.remove(); document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    document.body.appendChild(box);
+    $('#starGo', box).addEventListener('click', close);
+    $('#starNo', box).onclick = close;
+    document.addEventListener('keydown', esc);
+  }
+
   initTheme();
+  setTimeout(starPrompt, 1200);
   const page = document.body.dataset.page;
   if (page === 'home') home();
   else if (page === 'module') modulePage();

@@ -16,7 +16,7 @@ One university student at BIT, taking an introductory computing / AI course taug
 
 ## Product Purpose
 
-It merges every team's posted test bank (21 teams) into one deduplicated set of 1,304 questions, sorted into 9 topic modules. Each module has beginner-first study notes, so the student can learn a topic and test themselves in one place. Success means the student walks into the exam having covered every module and fixed the questions they kept getting wrong.
+It merges every team's posted test bank (21 teams) into one deduplicated set of 1,510 questions (Stage 2 plus the Stage 3 final banks, merged 4 Dec 2026), sorted into 9 topic modules. Each module has beginner-first study notes, so the student can learn a topic and test themselves in one place. Success means the student walks into the exam having covered every module and fixed the questions they kept getting wrong.
 
 ## Positioning
 

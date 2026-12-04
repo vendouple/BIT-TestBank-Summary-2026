@@ -72,6 +72,12 @@ window.NOTES.software = {
 <p>A <b>program</b> is instructions stored on disk (a recipe in a book). A <b>process</b> is a program that's <b>running</b>, with its own memory (address space), resources and at least one <b>thread</b> (someone actually cooking from the recipe). Open the same app twice → <b>two processes</b> from one program.</p>
 <p><b>Electron apps</b> (e.g. many chat apps, VS Code) are built with web technology and carry <b>their own copy of the Chromium browser</b>, which runs as several processes. That's why Task Manager shows them using far more memory than a native app like Notepad. They do <b>not</b> share a built-in browser engine, so they usually need <b>more</b> memory, not less.</p>
 <p><b>VS Code</b>'s main role: an editor that <b>helps you write and edit source code</b>.</p>
+<p>Four ways to build an app, from lightest to heaviest on memory:</p>
+<table><tr><th>Approach</th><th>What it is</th><th>Trade-off</th></tr>
+<tr><td><b>Web app</b></td><td>Opened inside the browser you already have</td><td>Nothing to install; shares that browser</td></tr>
+<tr><td><b>Native app</b></td><td>Written for one platform (Swift for iPhone, Kotlin for Android)</td><td>Fastest, but one codebase per platform</td></tr>
+<tr><td><b>Cross-platform</b> (Flutter, React Native)</td><td>One codebase that builds real apps for Android <i>and</i> iPhone</td><td>Close to native speed, no browser engine shipped</td></tr>
+<tr><td><b>Electron</b></td><td>Web code plus its own copy of Chromium</td><td>Easy to build, uses the most memory</td></tr></table>
 
 <h4>Boot order (again)</h4>
 <p><b>POST → bootloader → kernel loads → system services start → login screen</b>. The <b>bootloader</b> is a small program whose only job is to load the kernel; the <b>kernel</b> keeps running and manages hardware, memory and processes. A successful POST does <b>not</b> prove the kernel has loaded: POST is stage 2, the kernel is stage 4.</p>
@@ -126,7 +132,13 @@ time 6-8: P2 runs 2  → FINISHED (3rd)</pre>
 <li><b>No preemption</b>: you can't forcibly take a resource away.</li>
 <li><b>Circular wait</b>: A waits for B, B waits for A (a cycle).</li>
 </ol>
-<p>Break any one and deadlock is impossible. In Lab 1.3 Round 3, "pick up <b>both pens in one move, or neither</b>" removes <b>hold and wait</b>.</p>
+<p>Break any one and deadlock is impossible. In Lab 1.3 Round 3, "pick up <b>both pens in one move, or neither</b>" removes <b>hold and wait</b>. A rule like "request <b>every device you need before you start</b>" also removes hold and wait.</p>
+
+<h4>Starvation and aging</h4>
+<p><b>Starvation</b> is different from deadlock. In a deadlock a group of processes block <i>each other</i> and nobody moves. In starvation the system keeps working, but <b>one low-priority process never gets its turn</b> because higher-priority work keeps arriving. The fix is <b>aging</b>: slowly raise the priority of a process the longer it waits, so eventually it must run.</p>
+
+<h4>Cores, threads and logical processors</h4>
+<p>A process can have several <b>threads</b> (lines of work). At any single instant, each <b>logical processor</b> runs at most one thread. An 8-core CPU with hyper-threading shows <b>16 logical processors</b>, so at most <b>16 threads run at the same instant</b>, even if 400 processes exist. The rest are Ready or Waiting.</p>
 
 <h4>Thrashing (again)</h4>
 <p>Dozens of tabs, RAM completely full, disk light on constantly, everything crawling: that's <b>thrashing</b>. Pages are moving constantly between RAM and disk. Best first fix: <b>close programs</b>.</p>
@@ -195,6 +207,18 @@ OUTPUT total</pre>
 <p>Prints <b>1</b>: total is reset to 0 at the start of every repetition, so only the last item survives. The reset belongs <i>before</i> the loop.</p>
 </div>
 <p>A <b>function</b> receives information through <b>parameters</b> and gives back a result with <code>return</code>. In C, <code>printf("%d", 4 * 3);</code> prints <b>12</b>, and a C program starts running in the <code>main</code> function.</p>
+
+<h4>Python facts the tests love</h4>
+<ul>
+<li><code>range(1, 5)</code> gives <b>1, 2, 3, 4</b>: the end number is <b>not</b> included.</li>
+<li><code>17 // 5</code> is <b>3</b> (how many whole times 5 fits) and <code>17 % 5</code> is <b>2</b> (the remainder).</li>
+<li><b>print is not return.</b> A function that only <code>print</code>s gives back <code>None</code>, so after <code>value = double(4)</code> the screen shows 8 but <code>value</code> holds <b>None</b>.</li>
+<li>A <b>default parameter</b> is used only when you leave that argument out: with <code>def final_price(price, tax=0.1)</code>, <code>final_price(50)</code> is 55.0 and <code>final_price(20, 0.5)</code> is 30.0.</li>
+<li>Tuples are immutable: <code>point = (3, 4)</code> then <code>point[0] = 5</code> raises a <b>TypeError</b>.</li>
+<li>A <b>set</b> keeps only one copy of each value: <code>len({4, 2, 4, 2, 7})</code> is <b>3</b>.</li>
+<li>A <b>dictionary</b> adds a new key when you assign to it: <code>stock["bag"] = 5</code> works even if "bag" wasn't there; only <i>reading</i> a missing key gives a KeyError.</li>
+<li>List methods: <code>append(x)</code> adds at the end, <code>pop(0)</code> removes the <b>first</b> item, <code>pop()</code> removes the last.</li>
+</ul>
 
 <h4>Errors</h4>
 <table><tr><th>Error</th><th>What happens</th><th>Example</th></tr>

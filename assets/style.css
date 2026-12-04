@@ -514,6 +514,20 @@ mark { background: var(--ink-tint); color: inherit; box-shadow: 0 2px 0 var(--in
 /* footer */
 .foot { padding-top: 28px; padding-bottom: 40px; margin-top: 48px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 1.6; color: var(--mute); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .foot p { margin: 0; max-width: 72ch; }
+.foot .credit { flex-basis: 100%; }
+.foot .ver { font: 600 13px/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+
+/* first-visit "star the repo" card */
+.starcard { position: fixed; right: 24px; bottom: 24px; z-index: 50; width: min(360px, calc(100vw - 32px)); background: var(--sheet); color: var(--lead);
+  border: 1px solid var(--lead); border-left: 6px solid var(--lead); padding: 18px 20px 16px; animation: starIn .25s ease-out; }
+.starcard h2 { font: 700 24px/1.1 var(--cond); letter-spacing: .02em; text-transform: uppercase; margin: 4px 0 8px; }
+.starcard p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--lead-2); }
+.starcard .lab { margin: 0; }
+.starbtns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.starcard .starmore { margin: 0; font-size: 13px; color: var(--mute); }
+@keyframes starIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 520px) { .starcard { right: 16px; bottom: 16px; } }
+@media print { .starcard { display: none; } }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {

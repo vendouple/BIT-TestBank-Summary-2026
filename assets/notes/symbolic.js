@@ -68,6 +68,16 @@ window.NOTES.symbolic = {
 <h4>Fuzzy logic ≠ probability</h4>
 <p><b>Probability</b> measures <b>how likely</b> something is (70% chance of rain). <b>Fuzzy logic</b> measures <b>how much</b> something is true (water at 38 °C is "warm" to degree 0.7). They're different ideas.</p>
 
+<h4>Bayes' theorem: updating a belief with evidence</h4>
+<p>Bayes' theorem turns "how often the evidence shows up when the idea is true" into "how likely the idea is, now that I've seen the evidence":</p>
+<pre>P(H | E) = P(E | H) × P(H) ÷ P(E)</pre>
+<p>Read <code>P(H | E)</code> as "probability of H <b>given</b> E".</p>
+<div class="ex" data-t="a positive test result">
+<p>2 in 100 people have a disease: P(H) = 0.02. The test is positive for 95% of people who have it: P(E|H) = 0.95. Overall 10 in 100 people test positive: P(E) = 0.10.</p>
+<pre>P(H | E) = 0.95 × 0.02 ÷ 0.10 = 0.019 ÷ 0.10 = 0.19</pre>
+<p>Only a <b>19%</b> chance of having the disease after a positive test. The disease is rare, so most positives are false alarms. Don't confuse P(E|H) = 0.95 with P(H|E).</p>
+</div>
+
 <h4>Predicate logic</h4>
 <p>Adds objects and "for all / there exists". <b>∀x</b> = "for every x"; <b>∃x</b> = "there is some x". "Every professor has a staff ID" = <code>∀x (Professor(x) → HasStaffID(x))</code>.</p>
 
@@ -129,7 +139,13 @@ window.NOTES.symbolic = {
 <p>Simplest summary: <b>facts, rules and an inference engine</b>. Because the rules are kept separately, <b>adding knowledge means adding a rule</b>, without rewriting the engine.</p>
 
 <h4>Explanations</h4>
-<p>Because every conclusion comes from specific rules, the system can show <b>the facts and rules that support its advice</b> (e.g. a printer adviser that suggests resuming a paused queue should show the facts and rule behind that). Neural networks usually <b>can't</b> list such rules.</p>
+<p>Because every conclusion comes from specific rules, the system can show <b>the facts and rules that support its advice</b> (e.g. a printer adviser that suggests resuming a paused queue should show the facts and rule behind that). Neural networks usually <b>can't</b> list such rules. This <b>explainability</b> is symbolic AI's biggest strength: pick it when people must be told <i>why</i> (a refused loan, a prescription warning).</p>
+
+<h4>Certainty factors</h4>
+<p>Real experts are rarely 100% sure, so systems like MYCIN attach a <b>certainty factor</b> (CF) to conclusions, from −1 (definitely false) to +1 (definitely true). A CF of <b>0.75</b> for "possible infection" means <b>fairly strong belief</b> in the conclusion. It is <b>not</b> a probability, so it does <b>not</b> mean "true in 75% of cases".</p>
+
+<h4>The knowledge bottleneck</h4>
+<p>The hardest part of building an expert system isn't the engine; it's <b>knowledge acquisition</b>: getting the rules out of experts' heads and writing and checking them. Tax experts needing months to write thousands of rules is the <b>knowledge bottleneck</b>. Rules also never update themselves: when the knowledge changes, a person must edit them.</p>
 
 <h4>When things go wrong</h4>
 <ul>
@@ -261,6 +277,15 @@ grandparent(X, Z) :- parent(X, Y), parent(Y, Z).</pre>
 
 <h4>Uninformed search: BFS and DFS</h4>
 <p><b>Breadth-first search</b> checks everything <b>one step away first, then two steps</b>, and so on. When every move costs the same, it finds a path with the <b>fewest moves</b> before any longer path. It keeps a <b>visited list</b> so it never adds the same state twice and can't go round in circles.</p>
+<p>When moves cost <b>different amounts</b>, fewest moves isn't cheapest. <b>Uniform-cost search</b> (UCS) always expands the state with the <b>lowest total cost so far</b>, lowering a state's cost whenever it finds a cheaper way in. It's A* with no heuristic.</p>
+<div class="ex" data-t="uniform-cost search on a campus map">
+<p>Walking times: S–A 1, S–B 4, A–B 2, A–G 7, B–G 2.</p>
+<pre>expand S (0):  A = 1, B = 4
+expand A (1):  B = min(4, 1+2) = 3,  G = 1+7 = 8
+expand B (3):  G = min(8, 3+2) = 5
+expand G (5):  goal reached</pre>
+<p>Route <b>S → A → B → G, 5 minutes</b>, even though S → A → G uses fewer steps.</p>
+</div>
 
 <h4>Informed search: A*</h4>
 <p>A* picks the state with the lowest <b>f(n) = g(n) + h(n)</b>:</p>
